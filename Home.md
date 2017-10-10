@@ -96,11 +96,18 @@ This is straightforward in platforms such as Docker Swarm, Kubernetes, etc.
 4. the API Gateway invokes the PageAccess service to get all pages associated to the user identifier; 
 5. the frontend returns a list of pages to construct the report.
 
+# Implementation
+
+- Spring boot is used to implement the services;
+- RabbitMQ is the messaging queue technology; 
+- H2 is an in-memory database used for the POC, although the target is to have a persistent database to allow service load balacing;
+- Docker is the platform to execute the system using containers.
+
 # Additional notes 
 
 Some aspects are critical for real products, but not implemented in this prototype, yet.
 
 - the services must provide information using paging techniques to avoid huge amounts of data being transfered and stored in intermediate componentes; 
 - security: authorization, authentication, accounting; 
-- 
-
+- distributed monitoring and tracing; 
+- distributed logging collection and aggregation. 
